@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GAUTAM JAAT TRADER</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--green:#00f5a0;
+--dark:#030b09;
+--muted:#b5c9bf;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:var(--dark);
+color:white;
+overflow-x:hidden;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px 7%;
+background:#07140f;
+border-bottom:1px solid #17442f;
+}
+
+.logo{
+font-size:22px;
+font-weight:900;
+color:var(--green);
+letter-spacing:1px;
+}
+
+.nav-label{
+font-size:11px;
+color:#b6c8be;
+letter-spacing:2px;
+}
+
+.hero{
+min-height:680px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:80px 20px;
+position:relative;
+background:radial-gradient(circle,#123d2a,#030b09 72%);
+overflow:hidden;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:850px;
+}
+
+.tag{
+display:inline-block;
+padding:11px 20px;
+border:1px solid var(--green);
+color:var(--green);
+border-radius:30px;
+font-size:12px;
+letter-spacing:2px;
+margin-bottom:30px;
+}
+
+h1{
+font-size:clamp(42px,7vw,76px);
+line-height:1.15;
+font-weight:900;
+margin-bottom:25px;
+}
+
+h1 span{
+color:var(--green);
+text-shadow:0 0 25px #00f5a055;
+}
+
+.hero p{
+font-size:18px;
+color:var(--muted);
+line-height:1.8;
+max-width:650px;
+margin:auto;
+}
+
+.chart{
+position:absolute;
+left:0;
+bottom:0;
+width:200%;
+height:230px;
+opacity:.22;
+animation:moveChart 14s linear infinite;
+}
+
+.chart svg{
+width:100%;
+height:100%;
+}
+
+@keyframes moveChart{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+
+.btn{
+display:inline-block;
+margin-top:35px;
+padding:19px 35px;
+background:var(--green);
+color:#00150d;
+font-size:17px;
+font-weight:900;
+text-decoration:none;
+border-radius:10px;
+box-shadow:0 0 25px #00f5a066;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+to{
+transform:scale(1.06);
+box-shadow:0 0 35px #00f5a0;
+}
+}
+
+section{
+padding:85px 7%;
+text-align:center;
+}
+
+.heading-small{
+color:var(--green);
+font-size:12px;
+letter-spacing:3px;
+margin-bottom:15px;
+}
+
+h2{
+font-size:36px;
+margin-bottom:20px;
+}
+
+.desc{
+max-width:700px;
+margin:auto;
+color:var(--muted);
+line-height:1.8;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+margin-top:45px;
+}
+
+.card{
+padding:35px 25px;
+background:linear-gradient(145deg,#10271c,#07140f);
+border:1px solid #1c5137;
+border-radius:17px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:var(--green);
+}
+
+.icon{
+font-size:38px;
+margin-bottom:20px;
+}
+
+.card h3{
+color:var(--green);
+margin-bottom:15px;
+}
+
+.card p{
+color:var(--muted);
+font-size:14px;
+line-height:1.8;
+}
+
+.about{
+background:#071710;
+}
+
+.about-box{
+max-width:800px;
+margin:35px auto 0;
+padding:40px;
+background:#0c2117;
+border:1px solid #1b5136;
+border-radius:18px;
+}
+
+.about-box h3{
+font-size:30px;
+color:var(--green);
+margin-bottom:20px;
+}
+
+.about-box p{
+color:var(--muted);
+line-height:1.9;
+}
+
+.steps{
+max-width:750px;
+margin:40px auto 0;
+text-align:left;
+}
+
+.step{
+padding:22px;
+margin-bottom:15px;
+background:#0b1d16;
+border-left:3px solid var(--green);
+border-radius:0 10px 10px 0;
+}
+
+.step strong{
+color:var(--green);
+}
+
+.join{
+background:radial-gradient(circle,#103b29,#030b09 75%);
+}
+
+.faq{
+max-width:750px;
+margin:40px auto 0;
+text-align:left;
+}
+
+details{
+padding:22px;
+margin-bottom:15px;
+background:#0b1d16;
+border:1px solid #19432e;
+border-radius:10px;
+}
+
+summary{
+color:var(--green);
+font-weight:bold;
+cursor:pointer;
+}
+
+details p{
+color:var(--muted);
+line-height:1.8;
+margin-top:15px;
+}
+
+footer{
+padding:35px 7%;
+text-align:center;
+background:#020705;
+border-top:1px solid #19432e;
+color:#82978b;
+font-size:12px;
+line-height:2;
+}
+
+footer strong{
+color:var(--green);
+}
+
+@media(max-width:600px){
+nav{padding:18px 5%}
+.logo{font-size:17px}
+.nav-label{font-size:9px}
+.hero{min-height:600px}
+section{padding:65px 6%}
+h2{font-size:29px}
+.about-box{padding:25px}
+.btn{padding:17px 24px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">GAUTAM JAAT TRADER</div>
+<div class="nav-label">STOCK MARKET</div>
+</nav>
+
+<div class="hero">
+
+<div class="chart">
+<svg viewBox="0 0 1400 230" preserveAspectRatio="none">
+<polyline
+points="0,180 100,130 180,160 270,70
+350,120 440,40 520,110 610,35
+700,100 800,45 900,130 1000,35
+1100,90 1200,20 1300,85 1400,20"
+fill="none"
+stroke="#00f5a0"
+stroke-width="5"/>
+</svg>
+</div>
+
+<div class="hero-content">
+
+<div class="tag">
+WELCOME TO GAUTAM JAAT TRADER
+</div>
+
+<h1>
+LEARN THE MARKET.<br>
+<span>UNDERSTAND THE CHARTS.</span>
+</h1>
+
+<p>
+Welcome to Gautam Jaat Trader.
+Explore stock market educational content,
+understand trading concepts and improve
+your financial knowledge.
+</p>
+
+<a class="btn"
+href="https://t.me/+RxHS0acr_cI5OTdl"
+target="_blank"
+rel="noopener">
+✦ JOIN TELEGRAM NOW
+</a>
+
+</div>
+</div>
+
+<section>
+
+<div class="heading-small">OUR EDUCATION</div>
+<h2>Explore What You Can Learn</h2>
+
+<p class="desc">
+Learn stock market concepts step by step
+through educational content and resources.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Market Basics</h3>
+<p>Understand stock market fundamentals,
+exchanges and market terminology.</p>
+</div>
+
+<div class="card">
+<div class="icon">📈</div>
+<h3>Technical Analysis</h3>
+<p>Explore candlestick patterns,
+charts and technical indicators.</p>
+</div>
+
+<div class="card">
+<div class="icon">🎯</div>
+<h3>Trading Concepts</h3>
+<p>Understand trading strategies,
+market structure and risk concepts.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>Market Psychology</h3>
+<p>Learn about discipline, emotions
+and responsible decision-making.</p>
+</div>
+
+</div>
+</section>
+
+<section class="about">
+
+<div class="heading-small">ABOUT US</div>
+<h2>Meet Gautam Jaat Trader</h2>
+
+<div class="about-box">
+<h3>GAUTAM JAAT TRADER</h3>
+<p>
+Welcome to Gautam Jaat Trader.
+
+Our focus is to share educational information
+about stock markets, trading concepts and
+financial awareness.
+
+Our goal is to help learners understand
+the market through educational resources.
+</p>
+</div>
+
+</section>
+
+<section>
+
+<div class="heading-small">YOUR LEARNING JOURNEY</div>
+<h2>Learn Step By Step</h2>
+
+<div class="steps">
+
+<div class="step">
+<strong>01 — Explore</strong>
+<p>Start with stock market fundamentals.</p>
+</div>
+
+<div class="step">
+<strong>02 — Understand</strong>
+<p>Study charts and market concepts.</p>
+</div>
+
+<div class="step">
+<strong>03 — Learn Risk</strong>
+<p>Understand market risks and responsible learning.</p>
+</div>
+
+</div>
+</section>
+
+<section class="join">
+
+<div class="heading-small">JOIN OUR COMMUNITY</div>
+
+<h2>
+YOUR STOCK MARKET<br>
+<span style="color:#00f5a0">LEARNING STARTS HERE</span>
+</h2>
+
+<p class="desc">
+Join our Telegram community for
+educational updates and learning resources.
+</p>
+
+<a class="btn"
+href="https://t.me/+RxHS0acr_cI5OTdl"
+target="_blank"
+rel="noopener">
+JOIN TELEGRAM →
+</a>
+
+</section>
+
+<section>
+
+<div class="heading-small">FAQ</div>
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+
+<details>
+<summary>What is this platform about?</summary>
+<p>This platform shares general stock market
+educational information and learning resources.</p>
+</details>
+
+<details>
+<summary>Is this investment advice?</summary>
+<p>No. The content is educational and does
+not constitute personalized investment advice.</p>
+</details>
+
+<details>
+<summary>Are profits guaranteed?</summary>
+<p>No. Stock market investments involve risk.
+No returns or profits are guaranteed.</p>
+</details>
+
+</div>
+</section>
+
+<footer>
+
+<p><strong>GAUTAM JAAT TRADER</strong></p>
+
+<p>
+Educational purposes only. No investment advice,
+personalized recommendations or guaranteed returns.
+</p>
+
+<p>
+The publisher is not SEBI registered.
+</p>
+
+<p>
+© 2026 Gautam Jaat Trader. All Rights Reserved.
+</p>
+
+</footer>
+
+</body>
+</html>
